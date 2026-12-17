@@ -261,7 +261,7 @@ footer .onder{border-top:1px solid rgba(255,255,255,.25);margin-top:26px;padding
 <section id="locaties">
   <div class="wrap">
     <h2>Locaties in heel Nederland</h2>
-    <p class="sub">De avondcolleges worden verspreid over het land gepland. Nog geen avondcollege bij jou in de buurt? Laat het ons weten via <a href="mailto:opleidingen@dfobv.nl">opleidingen@dfobv.nl</a>.</p>
+    <p class="sub">De avondcolleges worden verspreid over het land gepland. Nieuwe data en locaties verschijnen hierboven bij het programma.</p>
     <div class="regios" id="regios"></div>
   </div>
 </section>
@@ -343,7 +343,7 @@ const knoppen = (c,i) => c.data && c.data.some(x=>x.url)
   ? '<div class="inschrijven">' + c.data.map(x=>`<a class="btn groen" href="${esc(x.url)}" target="_blank" rel="noopener">Inschrijven ${esc(kort(x.d))}</a>`).join('') + '</div>'
   : c.url
     ? `<a class="btn groen" href="${esc(c.url)}" target="_blank" rel="noopener">Inschrijven</a>`
-    : `<a class="btn" href="mailto:${MAIL}?subject=${encodeURIComponent('DFO Avondcollege: '+c.thema)}">Interesse? Mail ons</a>`;
+    : `<a class="btn" href="https://www.dfo-opleidingen.nl/" target="_blank" rel="noopener">Bekijk het opleidingsportaal</a>`;
 const label = c => wanneer(c) + ' – ' + c.thema + (c.plaats ? ' (' + c.plaats + ')' : '');
 let groep = '';
 
@@ -365,7 +365,7 @@ $('colleges').innerHTML = COLLEGES.length
       ${c.programma?`<details><summary>Programma van de avond</summary><ol>${c.programma.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></details>`:''}
       ${knoppen(c,i)}
     </article>`).join('') + '</div>'
-  : '<div class="volgt"><h3>Het programma volgt binnenkort</h3><p>De thema\'s, docenten en data van de eerstvolgende avondcolleges worden hier gepubliceerd. Wil je het als eerste horen? Mail naar ' + MAIL + '.</p><a class="btn groen" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Houd me op de hoogte: DFO Avondcollege') + '">Houd me op de hoogte</a></div>';
+  : '<div class="volgt"><h3>Het programma volgt binnenkort</h3><p>De thema\'s, docenten en data van de eerstvolgende avondcolleges worden hier gepubliceerd. Inschrijven gaat via het DFO-opleidingsportaal.</p><a class="btn groen" href="https://www.dfo-opleidingen.nl/" target="_blank" rel="noopener">Naar het opleidingsportaal</a></div>';
 
 $('aantal').textContent = OPLEIDINGEN.length;
 $('regios').innerHTML = REGIOS.map(r=>`<span>${r}</span>`).join('');
