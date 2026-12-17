@@ -9,7 +9,7 @@
    Is de datum nog niet bekend, zet dan datum:'Datum volgt'. */
 const INSCHRIJVEN = 'https://www.dfo-opleidingen.nl/aanmaken-formulier-prs/eenmalige-inschrijving-voor-opleiding?source=';
 const COLLEGES_ALLE = [
-  {data:[{d:'2026-12-29', url:INSCHRIJVEN+1291}, {d:'2027-01-28', url:INSCHRIJVEN+1292}],
+  {data:[{d:'2026-12-29', url:INSCHRIJVEN+1291}, {d:'2027-01-12', url:INSCHRIJVEN+1293}, {d:'2027-01-28', url:INSCHRIJVEN+1292}],
    tijd:'18.45 – 21.15', plaats:'Hoevelaken', locatie:'DFO Zalencentrum, Hoevelaken',
    docenten:'Jeroen Oversteegen',
    thema:'Training Acception',
@@ -40,7 +40,8 @@ const euro = n => '€ ' + n.toLocaleString('nl-NL',{minimumFractionDigits:2,max
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $ = id => document.getElementById(id);
 const datum = d => { const x = new Date(d+'T12:00:00'); return isNaN(x) ? d : x.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); };
-const wanneer = c => c.data ? c.data.map(x=>datum(x.d)).join(' of ') : datum(c.datum);
+const opsomming = a => a.length > 1 ? a.slice(0,-1).join(', ') + ' of ' + a[a.length-1] : (a[0]||'');
+const wanneer = c => c.data ? opsomming(c.data.map(x=>datum(x.d))) : datum(c.datum);
 const kort = d => { const x = new Date(d+'T12:00:00'); return isNaN(x) ? d : x.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'}); };
 const knoppen = (c,i) => c.data && c.data.some(x=>x.url)
   ? '<div class="inschrijven">' + c.data.map(x=>`<a class="btn groen" href="${esc(x.url)}" target="_blank" rel="noopener">Inschrijven ${esc(kort(x.d))}</a>`).join('') + '</div>'
