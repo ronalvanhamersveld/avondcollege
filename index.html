@@ -195,14 +195,13 @@ footer .onder{border-top:1px solid rgba(255,255,255,.25);margin-top:26px;padding
   <div class="wrap">
     <div class="top">
       <a class="merk" href="#top"><span class="logo">DFO – dienstverlening voor financiële ondernemers</span><b>Avondcollege</b></a>
-      <a class="btn" href="#aanmelden">Meld je aan</a>
+      <a class="btn" href="#programma">Schrijf je in</a>
     </div>
     <nav>
       <a href="#top">Home</a>
       <a href="#waarom">Het avondcollege</a>
       <a href="#programma">Programma</a>
       <a href="#locaties">Locaties</a>
-      <a href="#aanmelden">Aanmelden</a>
       <a href="#opleidingen">DFO-opleidingen</a>
     </nav>
   </div>
@@ -215,7 +214,7 @@ footer .onder{border-top:1px solid rgba(255,255,255,.25);margin-top:26px;padding
     <p>In één avond bij op wat er in jouw praktijk als financieel dienstverlener verandert.</p>
     <div class="acties">
       <a class="btn wit" href="#programma">Bekijk het programma</a>
-      <a class="btn groen" href="#aanmelden">Meld je aan</a>
+      <a class="btn groen" href="#programma">Schrijf je in</a>
     </div>
   </div>
 </div>
@@ -262,32 +261,12 @@ footer .onder{border-top:1px solid rgba(255,255,255,.25);margin-top:26px;padding
 <section id="locaties">
   <div class="wrap">
     <h2>Locaties in heel Nederland</h2>
-    <p class="sub">De avondcolleges worden verspreid over het land gepland. Geef bij je aanmelding je voorkeursregio op.</p>
+    <p class="sub">De avondcolleges worden verspreid over het land gepland. Nog geen avondcollege bij jou in de buurt? Laat het ons weten via <a href="mailto:opleidingen@dfobv.nl">opleidingen@dfobv.nl</a>.</p>
     <div class="regios" id="regios"></div>
   </div>
 </section>
 
-<section class="licht" id="aanmelden">
-  <div class="wrap">
-    <h2>Meld je aan</h2>
-    <p class="sub">Vul het formulier in; je e-mailprogramma opent met een ingevulde aanmelding aan de afdeling Opleidingen van Bureau DFO.</p>
-    <form id="form">
-      <label>Naam<input name="naam" required autocomplete="name"></label>
-      <label>Kantoor<input name="kantoor" autocomplete="organization"></label>
-      <label>E-mailadres<input name="email" type="email" required autocomplete="email"></label>
-      <label>Telefoon<input name="tel" type="tel" autocomplete="tel"></label>
-      <label class="breed">Avondcollege<select name="college" id="selCol" required></select></label>
-      <label class="breed">Thema waar je interesse in hebt (optioneel)<input name="thema" placeholder="Bijv. hypotheken, schade, AOV, AI, compliance…"></label>
-      <label>Voorkeursregio<select name="regio" id="selRegio" required></select></label>
-      <label>Aantal deelnemers<input name="aantal" type="number" min="1" value="1" required></label>
-      <label class="breed">Opmerking<textarea name="opm" rows="3"></textarea></label>
-      <div class="breed"><button class="btn groen" type="submit">Aanmelding versturen</button></div>
-      <p class="melding" id="melding">Er worden geen gegevens op deze pagina opgeslagen.</p>
-    </form>
-  </div>
-</section>
-
-<section id="opleidingen">
+<section class="licht" id="opleidingen">
   <div class="wrap">
     <h2>Meer verdieping? Het volledige DFO-opleidingsaanbod</h2>
     <p class="sub">Wil je na een avondcollege dieper op een onderwerp ingaan? Bureau DFO biedt <span id="aantal"></span> trainingen, meerdaagse opleidingen en webinars. Aanmelden voor deze opleidingen gaat via het DFO-opleidingsportaal.</p>
@@ -364,7 +343,7 @@ const knoppen = (c,i) => c.data && c.data.some(x=>x.url)
   ? '<div class="inschrijven">' + c.data.map(x=>`<a class="btn groen" href="${esc(x.url)}" target="_blank" rel="noopener">Inschrijven ${esc(kort(x.d))}</a>`).join('') + '</div>'
   : c.url
     ? `<a class="btn groen" href="${esc(c.url)}" target="_blank" rel="noopener">Inschrijven</a>`
-    : `<button class="btn" type="button" data-c="${i}">Aanmelden</button>`;
+    : `<a class="btn" href="mailto:${MAIL}?subject=${encodeURIComponent('DFO Avondcollege: '+c.thema)}">Interesse? Mail ons</a>`;
 const label = c => wanneer(c) + ' – ' + c.thema + (c.plaats ? ' (' + c.plaats + ')' : '');
 let groep = '';
 
@@ -386,13 +365,10 @@ $('colleges').innerHTML = COLLEGES.length
       ${c.programma?`<details><summary>Programma van de avond</summary><ol>${c.programma.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></details>`:''}
       ${knoppen(c,i)}
     </article>`).join('') + '</div>'
-  : '<div class="volgt"><h3>Het programma volgt binnenkort</h3><p>De thema\'s, docenten en data van de eerstvolgende avondcolleges worden hier gepubliceerd. Laat je gegevens achter, dan hoor je het als eerste.</p><a class="btn groen" href="#aanmelden">Houd me op de hoogte</a></div>';
+  : '<div class="volgt"><h3>Het programma volgt binnenkort</h3><p>De thema\'s, docenten en data van de eerstvolgende avondcolleges worden hier gepubliceerd. Wil je het als eerste horen? Mail naar ' + MAIL + '.</p><a class="btn groen" href="mailto:' + MAIL + '?subject=' + encodeURIComponent('Houd me op de hoogte: DFO Avondcollege') + '">Houd me op de hoogte</a></div>';
 
 $('aantal').textContent = OPLEIDINGEN.length;
 $('regios').innerHTML = REGIOS.map(r=>`<span>${r}</span>`).join('');
-$('selRegio').innerHTML = '<option value="">Kies een provincie…</option>' + REGIOS.map(r=>`<option>${r}</option>`).join('') + '<option>Geen voorkeur</option>';
-const VIA_FORM = COLLEGES.map((c,i)=>({c,i})).filter(x=>!x.c.url && !(x.c.data && x.c.data.some(y=>y.url)));
-$('selCol').innerHTML = (VIA_FORM.length ? '<option value="">Kies een avondcollege…</option>' + VIA_FORM.map(x=>`<option data-i="${x.i}">${esc(label(x.c))}</option>`).join('') : '') + `<option>${OP_DE_HOOGTE}</option>`;
 $('fWerk').innerHTML = '<option value="">Alle werkgebieden</option>' + [...new Set(OPLEIDINGEN.map(o=>o.w))].sort().map(w=>`<option>${esc(w)}</option>`).join('');
 $('fType').innerHTML = '<option value="">Alle typen</option>' + TYPEN.map(t=>`<option>${t}</option>`).join('');
 $('tegels').innerHTML = GROEPEN.map(g=>`<button type="button" class="tegel" data-g="${g.id}"><b>${esc(g.naam)}</b><small>${OPLEIDINGEN.filter(o=>g.test(o.w)).length} opleidingen</small><span>Bekijk aanbod</span></button>`).join('');
@@ -414,18 +390,6 @@ function toon(){
 }
 ['zoek','fWerk','fType'].forEach(id=>$(id).addEventListener('input',toon));
 $('tegels').addEventListener('click',e=>{const b=e.target.closest('.tegel'); if(!b) return; groep = groep===b.dataset.g ? '' : b.dataset.g; $('fWerk').value=''; toon();});
-$('colleges').addEventListener('click',e=>{const b=e.target.closest('button[data-c]'); if(!b) return; const opt = $('selCol').querySelector(`option[data-i="${b.dataset.c}"]`); if (opt) opt.selected = true; $('aanmelden').scrollIntoView(); $('form').naam.focus({preventScroll:true});});
-$('form').addEventListener('submit',e=>{
-  e.preventDefault();
-  const f = e.target, v = n => f[n].value.trim();
-  const tekst = ['Aanmelding DFO Avondcollege','',
-    'Avondcollege: '+v('college'),'Interesse in thema: '+(v('thema')||'-'),'Voorkeursregio: '+v('regio'),'Aantal deelnemers: '+v('aantal'),'',
-    'Naam: '+v('naam'),'Kantoor: '+(v('kantoor')||'-'),'E-mail: '+v('email'),'Telefoon: '+(v('tel')||'-'),'',
-    'Opmerking: '+(v('opm')||'-')].join('\n');
-  const url = 'mailto:'+MAIL+'?subject='+encodeURIComponent('DFO Avondcollege: '+v('college'))+'&body='+encodeURIComponent(tekst);
-  $('melding').innerHTML = 'Je e-mailprogramma wordt geopend. Gebeurt er niets? <a href="'+url.replace(/"/g,'%22')+'">Klik hier</a> of mail naar '+MAIL+'.';
-  window.location.href = url;
-});
 toon();
 </script>
 </body>
